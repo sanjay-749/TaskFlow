@@ -80,7 +80,9 @@ All private endpoints require the HTTP-only `taskflow_token` cookie (or an Autho
 Task query params: `q`, `status`, `priority`, `categoryId` (use `none` for uncategorized), `sort` (`createdAt`, `dueDate`, `priority`), `order` (`asc`, `desc`).
 
 ## Verification status
-The implementation and migration files are committed to GitHub. This session does not have a connected live PostgreSQL database or Railway runtime, so end-to-end registration, database persistence, browser execution and deployment have not been represented as tested. Complete the local setup and verify registration, login, user isolation and CRUD against your PostgreSQL instance before production use.
+The GitHub Actions workflow provisions PostgreSQL 16 and successfully runs dependency installation, Prisma Client generation, Prisma schema validation, the committed database migration, seven automated tests, and the Vite production build. The API integration test covers registration, login/logout, task creation/update/status/deletion, category management, dashboard statistics, and cross-user task isolation. Latest successful run: https://github.com/sanjay-749/TaskFlow/actions/runs/47508311004.
+
+The CI install currently reports **6 npm audit advisories (2 moderate, 4 high)**. Review `npm audit` and remediate applicable advisories before a public production launch. Railway deployment and manual browser/device QA have not yet been performed; follow the Railway guide above and verify your deployed environment before inviting users.
 
 ## License
 MIT
