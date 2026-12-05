@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate",
-    "db:dev": "prisma migrate dev"
+    "db:dev": "prisma migrate dev",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.15.0",
