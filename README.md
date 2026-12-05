@@ -25,7 +25,7 @@ backend/prisma           schema and SQL migrations
 ```
 
 ## Local setup
-Requirements: Node.js 20+, npm 10+, PostgreSQL 14+.
+Requirements: Node.js 20.19+ (or 22.12+), npm 10+, PostgreSQL 14+.
 
 1. Install dependencies: `npm install`.
 2. Create `backend/.env` from `backend/.env.example`. Set `DATABASE_URL` and a random `JWT_SECRET` of at least 32 characters. Use `CLIENT_URL=http://localhost:5173` and `COOKIE_SECURE=false` locally.

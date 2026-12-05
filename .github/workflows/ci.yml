@@ -15,9 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm install
       - run: npm run db:generate --workspace backend
       - run: npx prisma validate --schema backend/prisma/schema.prisma
-      - run: node --test backend/src/validation/*.test.js
+      - run: npm test
       - run: npm run build
