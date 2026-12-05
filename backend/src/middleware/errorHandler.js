@@ -1,0 +1,4 @@
+import {Prisma} from '@prisma/client';
+import {ZodError} from 'zod';
+export function notFound(_req,res){res.status(404).json({message:'Resource not found.'});}
+export function errorHandler(error,_req,res,_next){if(error instanceof ZodError)return res.status(400).json({message:'Please check the submitted information.',errors:error.issues.map(i=>({field:i.path.join('.'),message:i.message}))});if(error instanceof Prisma.PrismaClientKnownRequestError){if(error.code==='P2002')return res.status(409).json({message:'That value is already in use.'});if(error.code==='P2025')return res.status(404).json({message:'Record not found.'});}const status=Number.isInteger(error.status)?error.status:500;if(status>=500)console.error(error);res.status(status).json({message:status>=500?'Something went wrong. Please try again.':error.message,...(error.details?{details:error.details}:{})});}

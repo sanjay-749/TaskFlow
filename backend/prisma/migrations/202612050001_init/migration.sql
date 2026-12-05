@@ -1,0 +1,14 @@
+CREATE TYPE "Priority" AS ENUM ('LOW','MEDIUM','HIGH');
+CREATE TYPE "TaskStatus" AS ENUM ('PENDING','COMPLETED');
+CREATE TABLE "User" ("id" TEXT PRIMARY KEY,"name" VARCHAR(80) NOT NULL,"email" VARCHAR(255) NOT NULL,"passwordHash" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE TABLE "Category" ("id" TEXT PRIMARY KEY,"name" VARCHAR(40) NOT NULL,"color" VARCHAR(7) NOT NULL DEFAULT '#64748b',"userId" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE TABLE "Task" ("id" TEXT PRIMARY KEY,"title" VARCHAR(120) NOT NULL,"description" VARCHAR(2000),"priority" "Priority" NOT NULL DEFAULT 'MEDIUM',"status" "TaskStatus" NOT NULL DEFAULT 'PENDING',"dueDate" TIMESTAMP(3),"completedAt" TIMESTAMP(3),"userId" TEXT NOT NULL,"categoryId" TEXT,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE UNIQUE INDEX "Category_userId_name_key" ON "Category"("userId","name");
+CREATE INDEX "Category_userId_idx" ON "Category"("userId");
+CREATE INDEX "Task_userId_status_idx" ON "Task"("userId","status");
+CREATE INDEX "Task_userId_dueDate_idx" ON "Task"("userId","dueDate");
+CREATE INDEX "Task_categoryId_idx" ON "Task"("categoryId");
+ALTER TABLE "Category" ADD CONSTRAINT "Category_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Task" ADD CONSTRAINT "Task_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Task" ADD CONSTRAINT "Task_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category"("id") ON DELETE SET NULL ON UPDATE CASCADE;
