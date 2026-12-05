@@ -45,5 +45,12 @@ model Task {
   @@index([userId, dueDate])
   @@index([categoryId])
 }
-enum Priority { LOW MEDIUM HIGH }
-enum TaskStatus { PENDING COMPLETED }
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+enum TaskStatus {
+  PENDING
+  COMPLETED
+}
